@@ -68,10 +68,18 @@ class _GameScreenState extends State<GameScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          // ═══════════════════════════════════════════════════
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        // Cegah tombol back (android) agar tidak langsung ke menu, 
+        // tapi munculkan menu Pause saja.
+        _showPauseDialog(context);
+      },
+      child: Scaffold(
+        body: Stack(
+          children: [
+            // ═══════════════════════════════════════════════════
           // Layer 1: Flame Game Engine
           // ═══════════════════════════════════════════════════
           Positioned.fill(
@@ -310,6 +318,7 @@ class _GameScreenState extends State<GameScreen>
           ),
         ],
       ),
+    ),
     );
   }
 

@@ -29,7 +29,7 @@ const Map<UnitType, int> unitCosts = {
 /// Game engine utama — 5 baris x 9 kolom grid strategy game.
 class StrategyGame extends FlameGame with TapCallbacks {
   // Grid configuration
-  static const int gridRows = 5;
+  static const int gridRows = 6;
   static const int gridCols = 9;
 
   // Margins (memberi ruang untuk HUD Flutter)
